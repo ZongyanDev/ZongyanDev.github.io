@@ -16,7 +16,7 @@ static int CountDays(DateOnly start, DateOnly end)
 }
 ```
 
-上面是用新版 .NET 的 `DateOnly` 寫的獨立示例。原本的 [BudgetService](https://github.com/ZongyanDev/TDD/blob/main/TDD/TDD_Budget/BudgetService.cs) 使用 `DateTime`，還要分別處理每個月的預算。
+這是用 `DateOnly` 寫的獨立示例。[BudgetService](https://github.com/ZongyanDev/TDD/blob/main/TDD/Budget.Core/BudgetService.cs) 接收 `DateTime`，再用 `DateOnly.DayNumber` 算出每個月落在查詢範圍內的天數。
 
 ## 三個例子，分開檢查三件事
 
@@ -28,12 +28,12 @@ static int CountDays(DateOnly start, DateOnly end)
 
 第二列可以直接在日曆上圈出來。11 月有 28、29、30 日，12 月有 1、2、3 日，合計 6 天。
 
-[現有的跨月測試](https://github.com/ZongyanDev/TDD/blob/main/TDD/TDD_Budget/UnitTest1.cs#L85-L112) 把 12 月預算設成 3,100 元，兩個月每天恰好都是 100 元。最後的斷言是 600 元。你也可以[在首頁切換這三個案例](/#work)。
+[跨月測試](https://github.com/ZongyanDev/TDD/blob/b3cd0656ed2b1a7e25900578367f8c748f0fab95/TDD/TDD_Budget/BudgetServiceTests.cs#L35-L41)的第一組資料把 12 月預算設成 3,100 元，兩個月每天恰好都是 100 元。最後的斷言是 600 元。你也可以[在首頁切換這三個案例](/#work)。
 
 ## 600 元答對了，還漏掉什麼？
 
 如果程式把 11 月算成四天、12 月算成兩天，加起來仍然是 600 元。每天的金額相同，測試就看不出天數分配錯在哪個月。
 
-只要把 12 月的預算換成 6,200 元，每天就變成 200 元。正確的結果是 **3 × 100 ＋ 3 × 200 ＝ 900 元**。前面的錯誤分法只會得到 800 元。這是一個值得加入的回歸測試。
+第二組資料把 12 月的預算換成 6,200 元，每天就變成 200 元。正確的結果是 **3 × 100 ＋ 3 × 200 ＝ 900 元**。前面的錯誤分法只會得到 800 元。至於月預算無法整除的情況，我在[另一篇筆記](/blog/budget-refactor/)用一分錢的差異來驗證。
 
 下一次設計跨區間的案例時，我會先問自己一個問題。如果把一天挪到隔壁月份，測試能抓到嗎？

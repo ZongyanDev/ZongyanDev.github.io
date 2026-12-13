@@ -4,7 +4,7 @@
 
 ## 把「有跑」和「通過」分開看
 
-這個專案目前有 5 個 NUnit 案例。調整專案路徑或測試套件時，我會先檢查有幾個案例被執行，再看其中有幾個通過。
+這個專案最早有 5 個 NUnit 案例，[重構後](/blog/budget-refactor/)增加到 22 個。調整專案路徑或測試套件時，我會先檢查有幾個案例被執行，再看其中有幾個通過。
 
 假設這次結果是 0 個失敗。這句話同時容許兩種結果。
 
@@ -20,12 +20,12 @@
 ```powershell
 $results = Join-Path $PWD ("TestResults/" + [guid]::NewGuid())
 dotnet test ./TDD/TDD.sln -c Release `
-  --environment DOTNET_ROLL_FORWARD=LatestMajor `
+  --collect "XPlat Code Coverage" `
   --logger trx --results-directory $results
 if ($LASTEXITCODE -ne 0) { throw 'Test command failed.' }
 ```
 
-這裡的 Runtime 選項是為了讓既有的 `net5.0` 練習可以用新版 Runtime 跑測試。它不會修改專案的目標版本。
+這個版本使用 .NET 10 SDK。`--logger trx` 產生測試結果，`--collect` 另外收集程式碼覆蓋率。
 
 ## 再檢查實際執行數
 
@@ -41,7 +41,7 @@ if ($executed -lt 1) { throw 'No tests executed.' }
 Write-Output "Executed $executed tests."
 ```
 
-[GitHub Actions 裡的實作](https://github.com/ZongyanDev/TDD/blob/main/.github/workflows/dotnet.yml) 使用乾淨的 runner，測試報告會另存為可下載的檔案。指令失敗和執行數為零，兩者都會讓工作流程失敗。
+[GitHub Actions 工作流程](https://github.com/ZongyanDev/TDD/blob/main/.github/workflows/dotnet.yml)使用乾淨的 runner，呼叫[檢查腳本](https://github.com/ZongyanDev/TDD/blob/main/scripts/Test-Results.ps1)讀取執行數和覆蓋率，再將報告另存為可下載的檔案。指令失敗和執行數為零，兩者都會讓工作流程失敗。
 
 ## 這道檢查的界線
 
