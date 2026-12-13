@@ -1,0 +1,24 @@
+[
+  {
+    "owner": {
+      "login": "ZongyanDev"
+    },
+    "name": "TDD",
+    "language": "C#",
+    "description": "C# 預算查詢的 TDD 練習，使用 NUnit 與 NSubstitute 測試單日、跨月及無效日期區間。",
+    "private": false,
+    "archived": false,
+    "fork": false
+  },
+  {
+    "owner": {
+      "login": "ZongyanDev"
+    },
+    "name": "ZongyanDev.github.io",
+    "language": "CSS",
+    "description": "宗彥的個人技術網站 · C#、.NET 與測試驅動開發",
+    "private": false,
+    "archived": false,
+    "fork": false
+  }
+]
