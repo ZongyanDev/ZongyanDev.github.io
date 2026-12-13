@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>宗彥 ZongyanDev · 軟體開發與測試</title>
+  <meta name="description" content="宗彥的開發筆記。從 C#、.NET 到 TypeScript，透過小型實作探索測試驅動開發。">
+  <meta property="og:title" content="宗彥 · ZongyanDev">
+  <meta property="og:image" content="https://zongyandev.github.io/assets/desk.jpg">
+  <link rel="icon" href="assets/chick.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="assets/chick.jpg" width="42" height="42" alt="">ZongyanDev</a>
+  <nav aria-label="主選單">
+    <a href="#work">實作</a><a href="#tools">技術</a>
+    <a class="gh" href="https://github.com/ZongyanDev">GitHub <span aria-hidden="true">↗</span></a>
+    <button id="theme" type="button" aria-label="切換深色模式" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 13.4a9 9 0 1 1-10.1-10.1A7 7 0 0 0 20.7 13.4Z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="intro">
+    <div>
+      <div class="eyebrow"><i></i> SOFTWARE DEVELOPER</div>
+      <h1 id="intro">嗨，我是<span>宗彥</span><b>。</b></h1>
+      <p>我用 C# 和 .NET 開發後端服務，也用 TypeScript 做前端。遇到複雜的規則，我喜歡先寫一個能驗證它的測試。</p>
+      <div class="links"><a class="primary" href="#work">看我的實作 <span aria-hidden="true">↓</span></a><a class="inline" href="https://github.com/ZongyanDev">GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure><img src="assets/desk.jpg" fetchpriority="high" width="1254" height="1254" alt="大眼白雞坐在窗前，翅膀搭著筆電鍵盤，桌上有咖啡和書。"></figure>
+  </section>
+  <section id="work" class="band" aria-labelledby="demo">
+    <div class="wrap pair">
+      <div>
+        <div class="eyebrow">01 / TEST-DRIVEN DEVELOPMENT</div>
+        <h2 id="demo">跨月的六天，<br>預算怎麼算？</h2>
+        <p>11 月有 3,000 元，12 月有 3,100 元，每天剛好都是 100 元。查詢時首尾兩天都算進去，起日比迄日晚就回傳零。</p>
+        <p>我用 NUnit 驗證日期邊界，並用 NSubstitute 模擬每月預算。互動範例重現這組資料的計算規則。</p>
+        <a class="inline" href="https://github.com/ZongyanDev/TDD/blob/main/TDD/TDD_Budget/UnitTest1.cs#L85-L112">查看 C# 測試 <span aria-hidden="true">↗</span></a>
+      </div>
+      <form aria-label="日期區間試算">
+        <div class="file"><span>BudgetService.Query</span><span aria-hidden="true">● ● ●</span></div>
+        <div class="inputs">
+          <label>起日<input type="date" id="from" value="2021-11-28" min="2021-11-01" max="2021-12-31" required></label>
+          <label>迄日<input type="date" id="to" value="2021-12-03" min="2021-11-01" max="2021-12-31" required></label>
+        </div>
+        <p class="hint">可選範圍為 2021 年 11 月至 12 月</p>
+        <output id="result" for="from to" aria-live="polite"><strong>600 元</strong><small>6 天 × 每天 100 元</small></output>
+        <div class="samples" hidden><button type="button" data-range="11-28,12-03">跨月</button><button type="button" data-range="11-01,11-01">單日</button><button type="button" data-range="11-28,11-03">起迄顛倒</button></div>
+        <noscript>以上是固定範例。啟用 JavaScript 後可調整日期。</noscript>
+      </form>
+    </div>
+  </section>
+  <section id="tools" class="wrap pair" aria-labelledby="stack">
+    <div><div class="eyebrow">02 / TOOLKIT</div><h2 id="stack">常用技術</h2><p>從 API、介面到自動化測試，這些是我寫程式時常用的工具。</p></div>
+    <dl>
+      <div><dt>後端</dt><dd>C#、.NET、ASP.NET Core、Node.js、Express</dd></div>
+      <div><dt>前端</dt><dd>TypeScript、JavaScript、Vue、React、Vite</dd></div>
+      <div><dt>資料庫</dt><dd>PostgreSQL、MySQL</dd></div>
+      <div><dt>測試</dt><dd>TDD、NUnit、NSubstitute</dd></div>
+      <div><dt>開發流程</dt><dd>Git、GitHub Actions、PowerShell</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><a href="https://github.com/ZongyanDev">ZongyanDev ↗</a><a href="#top">回到頂端 ↑</a></footer>
+</body></html>
