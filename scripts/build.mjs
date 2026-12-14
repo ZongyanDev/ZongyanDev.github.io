@@ -100,7 +100,7 @@ for (const [route, html] of pages) {
     if (pages.has(path)) {
       if (target.hash && !pages.get(path).includes('id="'+decodeURIComponent(target.hash.slice(1))+'"'))
         throw Error('Missing anchor at '+route+' → '+href)
-    } else if (!/^\/(assets\/[^/]+|style\.css|pages\.css|site\.js|tools\.js|projects\.js)$/.test(path) ||
+    } else if (!/^\/(assets\/[^/]+|style\.css|pet\.css|pet\.js|pages\.css|site\.js|tools\.js|projects\.js)$/.test(path) ||
       !(await stat(path.slice(1))).isFile()) throw Error('Missing internal link at '+route+' → '+href)
   }
 }
@@ -110,9 +110,10 @@ for(const [path, html] of pages){
   await mkdir(stage+path,{recursive:true})
   await writeFile(stage+path+'index.html',html)
 }
-for(const file of ['assets','style.css','site.js','pages.css','tools.js','projects.js']) {
+for(const file of ['assets','pet.css','pet.js','style.css','site.js','pages.css','tools.js','projects.js']) {
   await cp(file,stage+'/'+file,{recursive:true})
 }
+await writeFile(stage+'/notes.json', JSON.stringify(posts.slice(0,3).map(({title,date,url})=>({title,date,url})))+'\n')
 await writeFile(stage+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
   [...pages.keys()].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>')
 try { await rename('dist',stage+'-previous') } catch(e) { if(e.code!=='ENOENT') throw e }

@@ -1,0 +1,36 @@
+#chick, #chick-panel {position:fixed; left:0; top:0; z-index:3}
+#chick {width:74px; height:74px; padding:0; border:0; background:transparent; transition:none; touch-action:manipulation}
+#chick svg {display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 1px 1px #fff9eb77)}
+#chick.left svg {transform:scaleX(-1)}
+#chick.passing:not(:focus-visible) {opacity:.22;pointer-events:none}
+#chick .eyes, #chick .wing, #chick .bird {transform-box:fill-box; transform-origin:center}
+#chick .foot {transform-origin:top;transform-box:fill-box}
+#chick .lids, #chick.sleeping .eyes, #chick .zzz {display:none}
+#chick.sleeping .lids, #chick.sleeping .zzz {display:block}
+#chick .zzz, #chick .love {position:absolute;top:-8px;right:4px;font:bold 17px/1 monospace;text-shadow:0 1px 2px var(--bg)}
+#chick .love {opacity:0;color:#f44355;right:8px;font-size:21px}
+#chick-panel:not([hidden]) {display:flex;gap:2px;background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:4px;box-shadow:3px 4px 0 var(--ink);max-width:calc(100vw - 20px);flex-wrap:wrap;z-index:4}
+#chick-panel button,#pet-toggle {padding:0 10px;min-height:44px;min-width:44px;border:0;font-size:15px;font-weight:700}
+#pet-toggle {color:var(--accent); background:none}
+#chick-panel button:hover, #chick-panel button:focus-visible {background:var(--band)}
+#chick-panel button[aria-pressed=true] {background:#ffca39;color:#291b12}
+#chick-panel button:focus-visible {outline-offset:-3px}
+#chick-panel button:last-child {font-size:22px}
+@media(max-width:600px) {
+  #chick {width:58px;height:58px}
+  #pet-toggle,#chick-panel button {font-size:14px;padding:0 7px}
+  footer.wrap {font-size:14px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #chick.moving .foot {animation:step-leg .36s ease-in-out infinite alternate}
+  #chick.moving .foot:nth-child(2) {animation-direction:alternate-reverse}
+  #chick.moving .wing {animation:flap .35s ease-in-out infinite alternate}
+  #chick.moving .bird {animation:bounce .36s ease-in-out infinite}
+  #chick .eyes {animation:blink 4.7s infinite}
+  #chick.sleeping .bird {animation:breathe 2.8s ease-in-out infinite alternate;transform-origin:bottom}
+}
+@keyframes blink {0%,93%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+@keyframes step-leg {from{transform:rotate(-52deg)}to{transform:rotate(56deg)}}
+@keyframes bounce {50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes flap {from{transform:rotate(-16deg)}to{transform:rotate(40deg) translateY(-3px)}}
+@keyframes breathe {to{transform:scale(1.03,.92)}}
